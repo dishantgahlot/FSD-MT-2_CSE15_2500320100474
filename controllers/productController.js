@@ -1,15 +1,5 @@
-const mongoose = require('mongoose');
 const Product = require('../models/Product');
-const { AppError } = require('../middleware/errorHandler');
-
-/**
- * Validate whether a string is a valid MongoDB ObjectId.
- */
-const ensureValidObjectId = (id, label = 'ID') => {
-  if (!mongoose.Types.ObjectId.isValid(id)) {
-    throw new AppError(`Invalid ${label}: ${id}`, 400);
-  }
-};
+const { AppError, ensureValidObjectId } = require('../middleware/errorHandler');
 
 /**
  * POST /api/products - Add a new product.
@@ -88,7 +78,7 @@ const updateProduct = async (req, res, next) => {
     }
 
     const product = await Product.findByIdAndUpdate(req.params.id, updates, {
-      new: true,
+      returnDocument: 'after',
       runValidators: true,
     });
 

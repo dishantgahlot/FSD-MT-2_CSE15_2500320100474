@@ -1,3 +1,5 @@
+const mongoose = require('mongoose');
+
 /**
  * Custom application error carrying an HTTP status code.
  */
@@ -7,6 +9,15 @@ class AppError extends Error {
     this.statusCode = statusCode;
   }
 }
+
+/**
+ * Validate whether a string is a valid MongoDB ObjectId.
+ */
+const ensureValidObjectId = (id, label = 'ID') => {
+  if (!mongoose.Types.ObjectId.isValid(id)) {
+    throw new AppError(`Invalid ${label}: ${id}`, 400);
+  }
+};
 
 /**
  * Express middleware for 404 routes.
@@ -51,4 +62,4 @@ const errorHandler = (err, req, res, next) => {
   });
 };
 
-module.exports = { AppError, notFoundHandler, errorHandler };
+module.exports = { AppError, ensureValidObjectId, notFoundHandler, errorHandler };
