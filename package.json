@@ -1,0 +1,27 @@
+{
+  "name": "fsd-mt-2_cse15_2500320100474",
+  "version": "1.0.0",
+  "description": "",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js",
+    "dev": "node --watch server.js",
+    "test": "node tests/api.test.js"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/dishantgahlot/FSD-MT-2_CSE15_2500320100474.git"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "bugs": {
+    "url": "https://github.com/dishantgahlot/FSD-MT-2_CSE15_2500320100474/issues"
+  },
+  "homepage": "https://github.com/dishantgahlot/FSD-MT-2_CSE15_2500320100474#readme",
+  "dependencies": {
+    "dotenv": "^18.0.10",
+    "express": "^5.3.0",
+    "mongoose": "^9.13.5"
+  }
+}
